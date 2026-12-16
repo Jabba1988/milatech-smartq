@@ -22,7 +22,9 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --only=production
+# БЫЛО: npm ci --only=production
+# СТАЛО: полная установка, devDependencies нужны для tsc и vite
+RUN npm ci
 
 COPY . .
 RUN npm run build

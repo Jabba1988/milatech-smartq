@@ -80,7 +80,7 @@ services:
   #    (ЭКГ, DICOM, PDF-заключения, сканы)
   # ============================================
   minio:
-    image: minio/minio:latest
+    image: elestio/minio:latest
     container_name: mila_minio
     restart: unless-stopped
     command: server /data --console-address ":9001"
